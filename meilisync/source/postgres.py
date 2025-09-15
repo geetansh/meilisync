@@ -109,7 +109,9 @@ class Postgres(Source):
 
         for i in range(len(columntypes)):
             if columntypes[i] == "json":
-                columnvalues[i] = json.loads(columnvalues[i])
+                if columnvalues[i] is not None:
+                    columnvalues[i] = json.loads(columnvalues[i])
+                # If columnvalues[i] is None, keep it as None (NULL JSON value)
 
         kind = change.get("kind")
         if kind == "update":
